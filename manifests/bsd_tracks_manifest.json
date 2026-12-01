@@ -1,0 +1,145 @@
+{
+  "project": "TauCetiProject/TauCeti",
+  "plan_repo": "rohanarun/tauceti-bsd-formalization-plan",
+  "claim_workflow_reference": "rohanarun/alpoge-rh-replay",
+  "tracks": [
+    {
+      "id": "L0",
+      "name": "Shared Foundation",
+      "tasks": [
+        {
+          "task_id": "L0-Elliptic-Selmer",
+          "issue_title": "Claim L0-Elliptic-Selmer",
+          "prerequisites": [],
+          "targets": [
+            "TauCeti/AlgebraicGeometry/EllipticCurve/BirchSwinnertonDyer/Statement.lean",
+            "TauCeti/AlgebraicGeometry/EllipticCurve/BirchSwinnertonDyer/Quotient.lean",
+            "TauCeti/AlgebraicGeometry/EllipticCurve/BirchSwinnertonDyer/Isogeny.lean"
+          ]
+        },
+        {
+          "task_id": "L0-Modularity-Galois",
+          "issue_title": "Claim L0-Modularity-Galois",
+          "prerequisites": [],
+          "targets": ["GaloisRepresentations", "LocalSelmerConditions", "ModularityInterfaces"]
+        },
+        {
+          "task_id": "L0-CM-Quadratic",
+          "issue_title": "Claim L0-CM-Quadratic",
+          "prerequisites": [],
+          "targets": [
+            "TauCeti/NumberTheory/ClassNumberOne/HeegnerNumbers.lean",
+            "HeegnerPointEulerSystems/Layer0",
+            "GrossZagierAndArithmeticHeights/Layer0a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A",
+      "name": "Track A: Gross-Zagier + Kolyvagin",
+      "tasks": [
+        {
+          "task_id": "A-Heegner-Points",
+          "issue_title": "Claim A-Heegner-Points",
+          "prerequisites": ["L0-CM-Quadratic"],
+          "targets": ["HeegnerPointEulerSystems/Layer0", "HeegnerPointEulerSystems/Layer1", "HeegnerPointEulerSystems/Layer2"]
+        },
+        {
+          "task_id": "A-Derived-L-Value",
+          "issue_title": "Claim A-Derived-L-Value",
+          "prerequisites": ["L0-Elliptic-Selmer", "L0-CM-Quadratic"],
+          "targets": ["GrossZagierAndArithmeticHeights/Layer0a", "GrossZagierAndArithmeticHeights/Layers0To5"]
+        },
+        {
+          "task_id": "A-GZ-Height",
+          "issue_title": "Claim A-GZ-Height",
+          "prerequisites": ["A-Heegner-Points", "A-Derived-L-Value"],
+          "targets": ["GrossZagierAndArithmeticHeights/Layers6To9"]
+        },
+        {
+          "task_id": "A-Kolyvagin-Descent",
+          "issue_title": "Claim A-Kolyvagin-Descent",
+          "prerequisites": ["A-Heegner-Points", "L0-Elliptic-Selmer"],
+          "targets": [
+            "TauCeti/Algebra/MonoidAlgebra/KolyvaginDerivative.lean",
+            "HeegnerPointEulerSystems/Layers3To8b",
+            "EulerSystemsAndKolyvaginSystems/Layers0To8"
+          ]
+        },
+        {
+          "task_id": "A-Root",
+          "issue_title": "Claim A-Root",
+          "prerequisites": ["A-GZ-Height", "A-Kolyvagin-Descent"],
+          "targets": ["BSD_RankLeOne_And_ShaFinite"]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Track B: Skinner-Urban GU(2,2) + Kato",
+      "tasks": [
+        {
+          "task_id": "B-GU22-Eisenstein",
+          "issue_title": "Claim B-GU22-Eisenstein",
+          "prerequisites": ["L0-Modularity-Galois"],
+          "targets": ["AutomorphicCongruences/Layer1_GU22_Q"]
+        },
+        {
+          "task_id": "B-SU-TwoVar-Div",
+          "issue_title": "Claim B-SU-TwoVar-Div",
+          "prerequisites": ["B-GU22-Eisenstein", "L0-CM-Quadratic"],
+          "targets": ["AutomorphicCongruences/Section1_10_TwoVar_K"]
+        },
+        {
+          "task_id": "B-SU-Cyclotomic-Div",
+          "issue_title": "Claim B-SU-Cyclotomic-Div",
+          "prerequisites": ["B-SU-TwoVar-Div"],
+          "targets": ["AutomorphicCongruences/Section1_11_Cyclotomic"]
+        },
+        {
+          "task_id": "B-Kato-Divisibility",
+          "issue_title": "Claim B-Kato-Divisibility",
+          "prerequisites": ["L0-Modularity-Galois", "L0-Elliptic-Selmer"],
+          "targets": ["KatoEulerSystems", "PadicFamilies"]
+        },
+        {
+          "task_id": "B-Root",
+          "issue_title": "Claim B-Root",
+          "prerequisites": ["B-SU-Cyclotomic-Div", "B-Kato-Divisibility"],
+          "targets": ["ModularIwasawaMainConjectures/Section1_3_SkinnerUrban"]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Track C: Xin Wan GU(3,1)",
+      "tasks": [
+        {
+          "task_id": "C-GU31-Families",
+          "issue_title": "Claim C-GU31-Families",
+          "prerequisites": ["L0-Modularity-Galois"],
+          "targets": ["GU31_AutomorphicForms_And_Families"]
+        },
+        {
+          "task_id": "C-Klingen-Eisenstein",
+          "issue_title": "Claim C-Klingen-Eisenstein",
+          "prerequisites": ["C-GU31-Families"],
+          "targets": ["GU31_Klingen_Eisenstein_Series"]
+        },
+        {
+          "task_id": "C-GU31-Divisibility",
+          "issue_title": "Claim C-GU31-Divisibility",
+          "prerequisites": ["C-GU31-Families", "C-Klingen-Eisenstein"],
+          "targets": ["GU31_Supersingular_Divisibility"]
+        },
+        {
+          "task_id": "C-Root",
+          "issue_title": "Claim C-Root",
+          "prerequisites": ["C-GU31-Divisibility", "L0-Elliptic-Selmer"],
+          "targets": ["GU31_PlusMinus_Iwasawa_And_BSD"]
+        }
+      ]
+    }
+  ]
+}
